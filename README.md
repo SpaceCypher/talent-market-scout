@@ -4,6 +4,8 @@ A human-in-the-loop LangGraph agent that turns a hiring request ("Data Analyst, 
 
 **Live demo:** https://talent-market-scout-sanidhya.streamlit.app/ (uses the author's free API quotas; if it reports a rate limit, run it locally).
 
+**Demo video:** https://youtu.be/pd4siGDJeck (2:25, silent with captions: both pauses, the brief, and tracing a number back to its ads).
+
 The model (Gemini) interprets language, asks clarifying questions and chooses searches. Python owns the counting, pay maths, limits and final validation. Before export, the brief re-checks its relevant-ad count, salary median and pay disclosure against its own evidence list and refuses to export if they disagree.
 
 Optional: paste the client's draft job ad to get a "How your ad compares to the market" section (pay position against the market's middle half, title, and which top market skills are not detected in the draft).
