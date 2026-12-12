@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import random
+import threading
 import time
 from typing import Callable, Optional, TypeVar
 
@@ -100,6 +101,7 @@ class FallbackModel:
         self.primary, self.fallback = primary, fallback
         self.model = f"{getattr(primary, 'model', '?')} (fallback {getattr(fallback, 'model', '?')})"
         self.fallback_calls = 0
+        self._lock = threading.Lock()
         self.retries_inside = True  # callers must not add their own retry loop on top (keeps it to 3 + 1 calls)
 
     def _wrap(self, first, second):
@@ -113,7 +115,8 @@ class FallbackModel:
                     if not is_quota_error(exc):
                         raise
                     result = second.invoke(messages)
-                    outer.fallback_calls += 1  # counted only when the fallback actually answered
+                    with outer._lock:  # parallel batches may fall back at the same time
+                        outer.fallback_calls += 1  # counted only when the fallback actually answered
                     return result
         return _Runnable()
 

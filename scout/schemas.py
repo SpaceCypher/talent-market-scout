@@ -24,6 +24,11 @@ PLACE_ALIASES: list[set[str]] = [
 Status = Literal["running", "needs_input", "complete", "partial", "no_matches", "failed", "cancelled"]
 
 
+def collect(current: Optional[list], update: Optional[list]) -> list:
+    """Reducer for parallel Send branches: each batch appends its output; None resets after merging."""
+    return [] if update is None else (current or []) + update
+
+
 class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -166,6 +171,10 @@ class ScoutState(TypedDict, total=False):
     model_calls: int
     suppress_pay: bool
     target_reached: bool
+    requested_currency: Optional[str]  # code-owned once asked, so a re-interpretation cannot drift
+    review_plan: bool               # second pause: let the user approve or edit the search plan
+    target: int                     # relevant ads to aim for (user-editable at plan review)
+    batch_out: Annotated[list, collect]  # per-batch analysis results from parallel Send branches
     jd_text: Optional[str]          # client's draft ad; input only, never exported or logged
     jd_comparison: Optional[dict]
     attempts: list[Attempt]
