@@ -3,23 +3,23 @@
   "status": "partial",
   "role": "Software Engineer",
   "location": "Austin, United States",
-  "as_of_utc": "2026-12-12T10:48:53.495545+00:00",
+  "as_of_utc": "2026-12-12T11:23:15.575516+00:00",
   "source": "https://www.adzuna.com (Adzuna API)",
   "window_days": 30,
   "summary_sentences": [
-    "We found 77 relevant Software Engineer ads in Austin over the last 30 days from 30 employers, led by Visa.",
-    "37 of 77 ads disclose pay; the middle half of advertised salaries is USD 149,462–USD 198,388 a year (median USD 173,350).",
-    ".NET is the most requested skill (3 ads, 4%)."
+    "We found 78 relevant Software Engineer ads in Austin over the last 30 days from 31 employers, led by Visa.",
+    "38 of 78 ads disclose pay; the middle half of advertised salaries is USD 151,700–USD 197,950 a year (median USD 173,350).",
+    "Java is the most requested skill (4 ads, 5%)."
   ],
   "insights": [
     {
       "id": "demand",
       "dimension": "demand",
-      "statement": "77 unique relevant ads observed in the last 30 days.",
+      "statement": "78 unique relevant ads observed in the last 30 days.",
       "confidence": "High",
-      "confidence_reason": "77 ads, 98% coverage",
-      "support_n": 77,
-      "denominator_n": 77,
+      "confidence_reason": "78 ads, 99% coverage",
+      "support_n": 78,
+      "denominator_n": 78,
       "evidence_ids": [
         "5999247402",
         "5999247465",
@@ -54,6 +54,7 @@
         "5999307225",
         "5999404495",
         "5999416543",
+        "5999502062",
         "5999600918",
         "5999648599",
         "5999796657",
@@ -67,7 +68,6 @@
         "5999915980",
         "5999916860",
         "5999922657",
-        "5999925920",
         "5999925945",
         "5999928273",
         "5999928531",
@@ -95,6 +95,7 @@
         "6000673483",
         "6000755865",
         "6000759450",
+        "6000887414",
         "6000935031",
         "6000995570",
         "6001012042"
@@ -104,11 +105,11 @@
     {
       "id": "recency",
       "dimension": "recency",
-      "statement": "77 of 77 dated ads (100%) were posted in the last 7 days.",
+      "statement": "78 of 78 dated ads (100%) were posted in the last 7 days.",
       "confidence": "Medium",
-      "confidence_reason": "77 ads, 100% coverage; newest-first retrieval",
-      "support_n": 77,
-      "denominator_n": 77,
+      "confidence_reason": "78 ads, 100% coverage; newest-first retrieval",
+      "support_n": 78,
+      "denominator_n": 78,
       "evidence_ids": [
         "5999247402",
         "5999247465",
@@ -143,6 +144,7 @@
         "5999307225",
         "5999404495",
         "5999416543",
+        "5999502062",
         "5999600918",
         "5999648599",
         "5999796657",
@@ -156,7 +158,6 @@
         "5999915980",
         "5999916860",
         "5999922657",
-        "5999925920",
         "5999925945",
         "5999928273",
         "5999928531",
@@ -184,6 +185,7 @@
         "6000673483",
         "6000755865",
         "6000759450",
+        "6000887414",
         "6000935031",
         "6000995570",
         "6001012042"
@@ -193,11 +195,11 @@
     {
       "id": "employers",
       "dimension": "employers",
-      "statement": "30 distinct employers; top advertisers: Visa (28), Oracle (18), Charles Schwab (2).",
+      "statement": "31 distinct employers; top advertisers: Visa (28), Oracle (18), Amazon (2).",
       "confidence": "High",
-      "confidence_reason": "77 ads, 100% coverage",
+      "confidence_reason": "78 ads, 100% coverage",
       "support_n": 48,
-      "denominator_n": 77,
+      "denominator_n": 78,
       "evidence_ids": [
         "5999247402",
         "5999247465",
@@ -226,8 +228,7 @@
         "5999249844",
         "5999249878",
         "5999249902",
-        "5999907917",
-        "5999908051",
+        "5999502062",
         "5999928531",
         "5999928559",
         "5999928568",
@@ -245,6 +246,7 @@
         "6000390895",
         "6000390924",
         "6000755865",
+        "6000935031",
         "6000995570",
         "6001012042"
       ],
@@ -253,11 +255,11 @@
     {
       "id": "pay_disclosure",
       "dimension": "pay_disclosure",
-      "statement": "37 of 77 ads (48%) state pay.",
+      "statement": "38 of 78 ads (49%) state pay.",
       "confidence": "High",
-      "confidence_reason": "77 ads, 100% coverage",
-      "support_n": 37,
-      "denominator_n": 77,
+      "confidence_reason": "78 ads, 100% coverage",
+      "support_n": 38,
+      "denominator_n": 78,
       "evidence_ids": [
         "5999247402",
         "5999247465",
@@ -288,6 +290,7 @@
         "5999301325",
         "5999404495",
         "5999416543",
+        "5999502062",
         "5999796657",
         "6000301951",
         "6000450672",
@@ -302,11 +305,11 @@
     {
       "id": "pay_band",
       "dimension": "pay_band",
-      "statement": "Advertised annual pay: middle half USD 149,462–USD 198,388, median USD 173,350 (from 36 ads with comparable salaries).",
+      "statement": "Advertised annual pay: middle half USD 151,700–USD 197,950, median USD 173,350 (from 37 ads with comparable salaries).",
       "confidence": "Low",
-      "confidence_reason": "36 ads, 47% coverage",
-      "support_n": 36,
-      "denominator_n": 77,
+      "confidence_reason": "37 ads, 47% coverage",
+      "support_n": 37,
+      "denominator_n": 78,
       "evidence_ids": [
         "5999247402",
         "5999247465",
@@ -337,6 +340,7 @@
         "5999301325",
         "5999404495",
         "5999416543",
+        "5999502062",
         "5999796657",
         "6000450672",
         "6000565408",
@@ -350,11 +354,27 @@
     {
       "id": "skill_1",
       "dimension": "skill",
-      "statement": ".NET is requested in 3 of 77 ads (4%).",
+      "statement": "Java is requested in 4 of 78 ads (5%).",
       "confidence": "Low",
-      "confidence_reason": "3 ads, 16% coverage; truncated snippets",
+      "confidence_reason": "4 ads, 18% coverage; truncated snippets",
+      "support_n": 4,
+      "denominator_n": 78,
+      "evidence_ids": [
+        "5999247465",
+        "5999502062",
+        "5999928661",
+        "6000301951"
+      ],
+      "caveat": "Adzuna descriptions are truncated snippets; absence of a skill is not evidence it is unneeded."
+    },
+    {
+      "id": "skill_2",
+      "dimension": "skill",
+      "statement": ".NET is requested in 3 of 78 ads (4%).",
+      "confidence": "Low",
+      "confidence_reason": "3 ads, 18% coverage; truncated snippets",
       "support_n": 3,
-      "denominator_n": 77,
+      "denominator_n": 78,
       "evidence_ids": [
         "5999249385",
         "5999907917",
@@ -363,27 +383,13 @@
       "caveat": "Adzuna descriptions are truncated snippets; absence of a skill is not evidence it is unneeded."
     },
     {
-      "id": "skill_2",
-      "dimension": "skill",
-      "statement": "Android is requested in 2 of 77 ads (3%).",
-      "confidence": "Low",
-      "confidence_reason": "2 ads, 16% coverage; truncated snippets",
-      "support_n": 2,
-      "denominator_n": 77,
-      "evidence_ids": [
-        "5999247667",
-        "5999277402"
-      ],
-      "caveat": "Adzuna descriptions are truncated snippets; absence of a skill is not evidence it is unneeded."
-    },
-    {
       "id": "skill_3",
       "dimension": "skill",
-      "statement": "iOS is requested in 2 of 77 ads (3%).",
+      "statement": "Android is requested in 2 of 78 ads (3%).",
       "confidence": "Low",
-      "confidence_reason": "2 ads, 16% coverage; truncated snippets",
+      "confidence_reason": "2 ads, 18% coverage; truncated snippets",
       "support_n": 2,
-      "denominator_n": 77,
+      "denominator_n": 78,
       "evidence_ids": [
         "5999247667",
         "5999277402"
@@ -393,8 +399,8 @@
   ],
   "recommendations": {
     "title": "Software Engineer",
-    "title_basis": "Titles vary widely (most common exact title, 'Software Developer 2', is used by only 4 of 77 ads); keeping the requested title",
-    "salary_band": "USD 149,462–USD 198,388 per year",
+    "title_basis": "Titles vary widely (most common exact title, 'Software Developer 2', is used by only 4 of 78 ads); keeping the requested title",
+    "salary_band": "USD 151,700–USD 197,950 per year",
     "salary_reason": "Middle half of disclosed, comparable advertised salaries; provider estimates excluded.",
     "lead_skills": [],
     "supporting_insight_ids": [
@@ -407,7 +413,7 @@
   },
   "outlook": {
     "label": "Hard to fill",
-    "reason": "77 relevant ads identified across 30 employers in 30 days; additional results were not assessed.",
+    "reason": "78 relevant ads identified across 31 employers in 30 days; additional results were not assessed.",
     "confidence": "Medium",
     "evidence_ids": [
       "5999247402",
@@ -443,6 +449,7 @@
       "5999307225",
       "5999404495",
       "5999416543",
+      "5999502062",
       "5999600918",
       "5999648599",
       "5999796657",
@@ -456,7 +463,6 @@
       "5999915980",
       "5999916860",
       "5999922657",
-      "5999925920",
       "5999925945",
       "5999928273",
       "5999928531",
@@ -484,6 +490,7 @@
       "6000673483",
       "6000755865",
       "6000759450",
+      "6000887414",
       "6000935031",
       "6000995570",
       "6001012042"
@@ -492,19 +499,23 @@
   "run_notes": {
     "questions_and_answers": [
       {
-        "question": "What type of engineering discipline are you looking for, such as Software Engineer, Mechanical Engineer, or Civil Engineer?",
+        "question": "What engineering discipline are you looking for? (e.g. Software Engineer, Mechanical Engineer, Civil Engineer)",
         "answer": "Software engineering"
       },
       {
-        "question": "Are you looking for positions across the whole state of Texas, or in a specific city?",
+        "question": "Would you like to search the whole state of Texas, or a specific city?",
         "answer": "Austin only"
+      },
+      {
+        "question": "Search plan: titles ['Software Engineer', 'Software Developer', 'Software Programmer'] in Austin, target 75 relevant ads. Approve or edit?",
+        "answer": "approved"
       }
     ],
     "assumptions": [
       "all seniorities",
       "all work modes",
       "local currency, annual pay",
-      "Fallback model answered 1 call(s) while the primary was overloaded.",
+      "User approved the search plan.",
       "Includes ads Adzuna places near Austin (same region): Balcones, Bee Cave, Dessau, Tarrytown, Travis Heights."
     ],
     "queries": [
@@ -538,8 +549,8 @@
       "duplicates": 0,
       "out_of_scope": 0,
       "irrelevant": 21,
-      "unknown": 2,
-      "relevant": 77,
+      "unknown": 1,
+      "relevant": 78,
       "assessed": 100
     },
     "stop_reason": "Reached the target of 75 relevant ads.",
@@ -548,7 +559,7 @@
     "model_calls": 14
   },
   "metrics": {
-    "n": 77,
+    "n": 78,
     "relevant_ids": [
       "5999247402",
       "5999247465",
@@ -583,6 +594,7 @@
       "5999307225",
       "5999404495",
       "5999416543",
+      "5999502062",
       "5999600918",
       "5999648599",
       "5999796657",
@@ -596,7 +608,6 @@
       "5999915980",
       "5999916860",
       "5999922657",
-      "5999925920",
       "5999925945",
       "5999928273",
       "5999928531",
@@ -624,6 +635,7 @@
       "6000673483",
       "6000755865",
       "6000759450",
+      "6000887414",
       "6000935031",
       "6000995570",
       "6001012042"
@@ -634,8 +646,8 @@
       "duplicates": 0,
       "out_of_scope": 0,
       "irrelevant": 21,
-      "unknown": 2,
-      "relevant": 77,
+      "unknown": 1,
+      "relevant": 78,
       "assessed": 100
     },
     "retrieval": {
@@ -653,21 +665,21 @@
       ]
     },
     "demand": {
-      "n": 77,
-      "dated": 77,
-      "recent_7d": 77,
+      "n": 78,
+      "dated": 78,
+      "recent_7d": 78,
       "recent_share": 1.0,
       "unknown_dates": 0,
       "confidence": {
         "label": "High",
-        "support_n": 77,
-        "coverage": 0.98,
-        "reason": "77 ads, 98% coverage"
+        "support_n": 78,
+        "coverage": 0.99,
+        "reason": "78 ads, 99% coverage"
       }
     },
     "employers": {
-      "distinct": 30,
-      "named": 77,
+      "distinct": 31,
+      "named": 78,
       "top": [
         {
           "name": "Visa",
@@ -728,24 +740,24 @@
           ]
         },
         {
-          "name": "Charles Schwab",
+          "name": "Amazon",
           "count": 2,
           "ids": [
-            "5999907917",
-            "5999908051"
+            "5999502062",
+            "6000935031"
           ]
         }
       ],
       "confidence": {
         "label": "High",
-        "support_n": 77,
+        "support_n": 78,
         "coverage": 1.0,
-        "reason": "77 ads, 100% coverage"
+        "reason": "78 ads, 100% coverage"
       }
     },
     "compensation": {
-      "checked": 77,
-      "disclosed": 37,
+      "checked": 78,
+      "disclosed": 38,
       "disclosed_ids": [
         "5999247402",
         "5999247465",
@@ -776,6 +788,7 @@
         "5999301325",
         "5999404495",
         "5999416543",
+        "5999502062",
         "5999796657",
         "6000301951",
         "6000450672",
@@ -785,8 +798,8 @@
         "6000995570",
         "6001012042"
       ],
-      "disclosure_rate": 0.4805194805194805,
-      "comparable": 36,
+      "disclosure_rate": 0.48717948717948717,
+      "comparable": 37,
       "comparable_ids": [
         "5999247402",
         "5999247465",
@@ -817,6 +830,7 @@
         "5999301325",
         "5999404495",
         "5999416543",
+        "5999502062",
         "5999796657",
         "6000450672",
         "6000565408",
@@ -826,11 +840,11 @@
         "6001012042"
       ],
       "median": 173350.0,
-      "q1": 149462.5,
-      "q3": 198387.5,
+      "q1": 151700.0,
+      "q3": 197950.0,
       "band": [
-        149462.5,
-        198387.5
+        151700.0,
+        197950.0
       ],
       "currency": "USD",
       "period": "year",
@@ -841,15 +855,26 @@
       },
       "confidence": {
         "label": "Low",
-        "support_n": 36,
-        "coverage": 0.4675324675324675,
-        "reason": "36 ads, 47% coverage"
+        "support_n": 37,
+        "coverage": 0.47435897435897434,
+        "reason": "37 ads, 47% coverage"
       }
     },
     "skills": {
-      "described": 77,
-      "with_skills": 12,
+      "described": 78,
+      "with_skills": 14,
       "top": [
+        {
+          "skill": "Java",
+          "count": 4,
+          "ids": [
+            "5999247465",
+            "5999502062",
+            "5999928661",
+            "6000301951"
+          ],
+          "share": 0.05128205128205128
+        },
         {
           "skill": ".NET",
           "count": 3,
@@ -858,7 +883,7 @@
             "5999907917",
             "6000450672"
           ],
-          "share": 0.03896103896103896
+          "share": 0.038461538461538464
         },
         {
           "skill": "Android",
@@ -867,7 +892,7 @@
             "5999247667",
             "5999277402"
           ],
-          "share": 0.025974025974025976
+          "share": 0.02564102564102564
         },
         {
           "skill": "iOS",
@@ -876,16 +901,7 @@
             "5999247667",
             "5999277402"
           ],
-          "share": 0.025974025974025976
-        },
-        {
-          "skill": "Java",
-          "count": 2,
-          "ids": [
-            "5999247465",
-            "5999928661"
-          ],
-          "share": 0.025974025974025976
+          "share": 0.02564102564102564
         },
         {
           "skill": "React",
@@ -894,39 +910,39 @@
             "6000301951",
             "6000585309"
           ],
-          "share": 0.025974025974025976
+          "share": 0.02564102564102564
         }
       ],
       "confidence_by_skill": {
+        "Java": {
+          "label": "Low",
+          "support_n": 4,
+          "coverage": 0.1794871794871795,
+          "reason": "4 ads, 18% coverage; truncated snippets"
+        },
         ".NET": {
           "label": "Low",
           "support_n": 3,
-          "coverage": 0.15584415584415584,
-          "reason": "3 ads, 16% coverage; truncated snippets"
+          "coverage": 0.1794871794871795,
+          "reason": "3 ads, 18% coverage; truncated snippets"
         },
         "Android": {
           "label": "Low",
           "support_n": 2,
-          "coverage": 0.15584415584415584,
-          "reason": "2 ads, 16% coverage; truncated snippets"
+          "coverage": 0.1794871794871795,
+          "reason": "2 ads, 18% coverage; truncated snippets"
         },
         "iOS": {
           "label": "Low",
           "support_n": 2,
-          "coverage": 0.15584415584415584,
-          "reason": "2 ads, 16% coverage; truncated snippets"
-        },
-        "Java": {
-          "label": "Low",
-          "support_n": 2,
-          "coverage": 0.15584415584415584,
-          "reason": "2 ads, 16% coverage; truncated snippets"
+          "coverage": 0.1794871794871795,
+          "reason": "2 ads, 18% coverage; truncated snippets"
         },
         "React": {
           "label": "Low",
           "support_n": 2,
-          "coverage": 0.15584415584415584,
-          "reason": "2 ads, 16% coverage; truncated snippets"
+          "coverage": 0.1794871794871795,
+          "reason": "2 ads, 18% coverage; truncated snippets"
         }
       },
       "caveat": "Adzuna descriptions are truncated snippets; absence of a skill is not evidence it is unneeded."
@@ -962,11 +978,11 @@
         }
       ],
       "recommended": "Software Engineer",
-      "basis": "Titles vary widely (most common exact title, 'Software Developer 2', is used by only 4 of 77 ads); keeping the requested title"
+      "basis": "Titles vary widely (most common exact title, 'Software Developer 2', is used by only 4 of 78 ads); keeping the requested title"
     },
     "outlook": {
       "label": "Hard to fill",
-      "reason": "77 relevant ads identified across 30 employers in 30 days; additional results were not assessed.",
+      "reason": "78 relevant ads identified across 31 employers in 30 days; additional results were not assessed.",
       "confidence": "Medium",
       "evidence_ids": [
         "5999247402",
@@ -1002,6 +1018,7 @@
         "5999307225",
         "5999404495",
         "5999416543",
+        "5999502062",
         "5999600918",
         "5999648599",
         "5999796657",
@@ -1015,7 +1032,6 @@
         "5999915980",
         "5999916860",
         "5999922657",
-        "5999925920",
         "5999925945",
         "5999928273",
         "5999928531",
@@ -1043,12 +1059,13 @@
         "6000673483",
         "6000755865",
         "6000759450",
+        "6000887414",
         "6000935031",
         "6000995570",
         "6001012042"
       ],
-      "n30": 77,
-      "e30": 30
+      "n30": 78,
+      "e30": 31
     }
   },
   "evidence": [
@@ -1590,7 +1607,7 @@
       "attempt": 1,
       "decision": "irrelevant",
       "has_description": true,
-      "exclusion_reason": "Associate Data Engineer, AI Studio",
+      "exclusion_reason": null,
       "created_utc": "2026-12-11T03:19:52+00:00",
       "employer": "Visa",
       "title": "Associate Data Engineer, AI Studio",
@@ -1674,7 +1691,7 @@
       "attempt": 1,
       "decision": "irrelevant",
       "has_description": true,
-      "exclusion_reason": "Senior Data Scientist - Platform",
+      "exclusion_reason": null,
       "created_utc": "2026-12-11T03:31:37+00:00",
       "employer": "GE Aerospace",
       "title": "Senior Data Scientist - Platform",
@@ -1710,13 +1727,12 @@
       "pay_exclusion": null,
       "skills": [
         "iOS",
-        "Android",
-        "SDKs"
+        "Android"
       ]
     },
     {
       "id": "5999300734",
-      "source_ref": "https://www.adzuna.com/land/ad/5999300734?se=otcOvxn28RGaY4_URgTMiA&utm_medium=api&utm_source=127fa7c7&v=F725643D13FFE308F2167A4FEA47E2112438E2A3",
+      "source_ref": "https://www.adzuna.com/land/ad/5999300734?se=1ihhdB728RGRwJAxh1jYdQ&utm_medium=api&utm_source=127fa7c7&v=F725643D13FFE308F2167A4FEA47E2112438E2A3",
       "attempt": 1,
       "decision": "irrelevant",
       "has_description": true,
@@ -1821,7 +1837,7 @@
     },
     {
       "id": "5999416543",
-      "source_ref": "https://www.adzuna.com/land/ad/5999416543?se=otcOvxn28RGaY4_URgTMiA&utm_medium=api&utm_source=127fa7c7&v=FFA887A159F754E864425908D17C8ECD3C5E4F2F",
+      "source_ref": "https://www.adzuna.com/land/ad/5999416543?se=1ihhdB728RGRwJAxh1jYdQ&utm_medium=api&utm_source=127fa7c7&v=FFA887A159F754E864425908D17C8ECD3C5E4F2F",
       "attempt": 1,
       "decision": "relevant",
       "has_description": true,
@@ -1842,11 +1858,11 @@
     },
     {
       "id": "5999502062",
-      "source_ref": "https://www.adzuna.com/land/ad/5999502062?se=otcOvxn28RGaY4_URgTMiA&utm_medium=api&utm_source=127fa7c7&v=7AE00D1FCA4CF16E5F493D484B327F8ABF01D1A7",
+      "source_ref": "https://www.adzuna.com/land/ad/5999502062?se=1ihhdB728RGRwJAxh1jYdQ&utm_medium=api&utm_source=127fa7c7&v=7AE00D1FCA4CF16E5F493D484B327F8ABF01D1A7",
       "attempt": 1,
-      "decision": "irrelevant",
+      "decision": "relevant",
       "has_description": true,
-      "exclusion_reason": "Quality Assurance Engineer III",
+      "exclusion_reason": null,
       "created_utc": "2026-12-11T06:20:23+00:00",
       "employer": "Amazon",
       "title": "Quality Assurance Engineer III - AMZ15713.17",
@@ -1855,15 +1871,14 @@
       "pay_currency": "USD",
       "pay_period": "year",
       "salary_is_predicted": false,
-      "disclosed": false,
-      "annual_midpoint": null,
+      "disclosed": true,
+      "annual_midpoint": 173724.5,
       "conversion": null,
       "pay_exclusion": null,
       "skills": [
         "Apache",
         "XML",
         "HTML",
-        "DNS",
         "Java",
         "Shell Scripts",
         "Linux"
@@ -1934,7 +1949,7 @@
     },
     {
       "id": "5999788838",
-      "source_ref": "https://www.adzuna.com/land/ad/5999788838?se=otcOvxn28RGaY4_URgTMiA&utm_medium=api&utm_source=127fa7c7&v=A053AF83EE345328369676BB4C6EEAD89C4DE66C",
+      "source_ref": "https://www.adzuna.com/land/ad/5999788838?se=1ihhdB728RGRwJAxh1jYdQ&utm_medium=api&utm_source=127fa7c7&v=A053AF83EE345328369676BB4C6EEAD89C4DE66C",
       "attempt": 1,
       "decision": "irrelevant",
       "has_description": true,
@@ -1976,7 +1991,7 @@
     },
     {
       "id": "5999831552",
-      "source_ref": "https://www.adzuna.com/land/ad/5999831552?se=otcOvxn28RGaY4_URgTMiA&utm_medium=api&utm_source=127fa7c7&v=13A08D650CBAB3F53EADAC15CB05CD2BB04A38B2",
+      "source_ref": "https://www.adzuna.com/land/ad/5999831552?se=1ihhdB728RGRwJAxh1jYdQ&utm_medium=api&utm_source=127fa7c7&v=13A08D650CBAB3F53EADAC15CB05CD2BB04A38B2",
       "attempt": 1,
       "decision": "irrelevant",
       "has_description": true,
@@ -2122,6 +2137,7 @@
       "skills": [
         "Machine Learning",
         "Generative AI",
+        "Agentic AI",
         "RAG"
       ]
     },
@@ -2196,7 +2212,7 @@
       "attempt": 0,
       "decision": "irrelevant",
       "has_description": true,
-      "exclusion_reason": null,
+      "exclusion_reason": "Engine Performance Analyst",
       "created_utc": "2026-12-11T11:46:59+00:00",
       "employer": "John Deere",
       "title": "Part-time Student - Engine Performance Analyst - Waterloo, IA or Remote",
@@ -2238,7 +2254,7 @@
       "attempt": 0,
       "decision": "irrelevant",
       "has_description": true,
-      "exclusion_reason": null,
+      "exclusion_reason": "FORCE Program Manager",
       "created_utc": "2026-12-11T11:49:48+00:00",
       "employer": "Meta",
       "title": "FORCE Program Manager",
@@ -2280,7 +2296,7 @@
       "attempt": 0,
       "decision": "irrelevant",
       "has_description": true,
-      "exclusion_reason": null,
+      "exclusion_reason": "Vice President, Technical Solutions & Delivery",
       "created_utc": "2026-12-11T11:50:24+00:00",
       "employer": "GovCIO",
       "title": "Vice President, Technical Solutions & Delivery",
@@ -2322,7 +2338,7 @@
       "attempt": 0,
       "decision": "irrelevant",
       "has_description": true,
-      "exclusion_reason": null,
+      "exclusion_reason": "Director, Mission Threads",
       "created_utc": "2026-12-11T11:52:52+00:00",
       "employer": "Maximus",
       "title": "Director, Mission Threads",
@@ -2341,9 +2357,9 @@
       "id": "5999925920",
       "source_ref": "https://www.adzuna.com/details/5999925920?utm_medium=api&utm_source=127fa7c7",
       "attempt": 0,
-      "decision": "relevant",
+      "decision": "irrelevant",
       "has_description": true,
-      "exclusion_reason": null,
+      "exclusion_reason": "Senior Manager of Software Engineering",
       "created_utc": "2026-12-11T11:52:52+00:00",
       "employer": "Maximus",
       "title": "Senior Software Engineering Manager",
@@ -2355,7 +2371,7 @@
       "disclosed": false,
       "annual_midpoint": null,
       "conversion": null,
-      "pay_exclusion": "predicted",
+      "pay_exclusion": null,
       "skills": []
     },
     {
@@ -2399,8 +2415,7 @@
       "conversion": null,
       "pay_exclusion": "predicted",
       "skills": [
-        "Microsoft SQL Server",
-        "NDB"
+        "Microsoft SQL Server"
       ]
     },
     {
@@ -2720,7 +2735,10 @@
       "annual_midpoint": null,
       "conversion": null,
       "pay_exclusion": "predicted",
-      "skills": []
+      "skills": [
+        "APIs",
+        "SDKs"
+      ]
     },
     {
       "id": "5999928911",
@@ -2745,11 +2763,11 @@
     },
     {
       "id": "6000107812",
-      "source_ref": "https://www.adzuna.com/land/ad/6000107812?se=-Ewzohn28RGj6o5JssM-ew&utm_medium=api&utm_source=127fa7c7&v=FD68AA12EE6D01B03A565011F7C06B8C0E41D867",
+      "source_ref": "https://www.adzuna.com/land/ad/6000107812?se=3Cmlbx728RGtX7yeciEipw&utm_medium=api&utm_source=127fa7c7&v=FD68AA12EE6D01B03A565011F7C06B8C0E41D867",
       "attempt": 0,
       "decision": "irrelevant",
       "has_description": true,
-      "exclusion_reason": null,
+      "exclusion_reason": "Workplace & Careers Expert Contributor",
       "created_utc": "2026-12-11T15:10:40+00:00",
       "employer": "NewtonX",
       "title": "Workplace & Careers Expert Contributor - Corporate, Tech & Customer-Facing Professionals (Remote, Freelance)",
@@ -2787,7 +2805,7 @@
     },
     {
       "id": "6000301951",
-      "source_ref": "https://www.adzuna.com/land/ad/6000301951?se=-Ewzohn28RGj6o5JssM-ew&utm_medium=api&utm_source=127fa7c7&v=3D0F65888FE918B9307CBB318F003F8105D2810B",
+      "source_ref": "https://www.adzuna.com/land/ad/6000301951?se=3Cmlbx728RGtX7yeciEipw&utm_medium=api&utm_source=127fa7c7&v=3D0F65888FE918B9307CBB318F003F8105D2810B",
       "attempt": 0,
       "decision": "relevant",
       "has_description": true,
@@ -2805,7 +2823,7 @@
       "conversion": null,
       "pay_exclusion": "predicted",
       "skills": [
-        "Core Java",
+        "Java",
         "Spring Boot",
         "microservices",
         "React",
@@ -2815,7 +2833,7 @@
     },
     {
       "id": "6000390895",
-      "source_ref": "https://www.adzuna.com/land/ad/6000390895?se=-Ewzohn28RGj6o5JssM-ew&utm_medium=api&utm_source=127fa7c7&v=E69EB4DE40DF8ABD1C7D8586F97FF66826FB2321",
+      "source_ref": "https://www.adzuna.com/land/ad/6000390895?se=3Cmlbx728RGtX7yeciEipw&utm_medium=api&utm_source=127fa7c7&v=E69EB4DE40DF8ABD1C7D8586F97FF66826FB2321",
       "attempt": 0,
       "decision": "relevant",
       "has_description": true,
@@ -2836,7 +2854,7 @@
     },
     {
       "id": "6000390924",
-      "source_ref": "https://www.adzuna.com/land/ad/6000390924?se=-Ewzohn28RGj6o5JssM-ew&utm_medium=api&utm_source=127fa7c7&v=610BFEC149054D3406B2FDDEB7682F532A717059",
+      "source_ref": "https://www.adzuna.com/land/ad/6000390924?se=3Cmlbx728RGtX7yeciEipw&utm_medium=api&utm_source=127fa7c7&v=610BFEC149054D3406B2FDDEB7682F532A717059",
       "attempt": 0,
       "decision": "relevant",
       "has_description": true,
@@ -3063,7 +3081,7 @@
     },
     {
       "id": "6000755865",
-      "source_ref": "https://www.adzuna.com/land/ad/6000755865?se=-Ewzohn28RGj6o5JssM-ew&utm_medium=api&utm_source=127fa7c7&v=9D29491748BDC871D76844ABB1CE234CB380871B",
+      "source_ref": "https://www.adzuna.com/land/ad/6000755865?se=3Cmlbx728RGtX7yeciEipw&utm_medium=api&utm_source=127fa7c7&v=9D29491748BDC871D76844ABB1CE234CB380871B",
       "attempt": 0,
       "decision": "relevant",
       "has_description": true,
@@ -3084,7 +3102,7 @@
     },
     {
       "id": "6000759450",
-      "source_ref": "https://www.adzuna.com/land/ad/6000759450?se=-Ewzohn28RGj6o5JssM-ew&utm_medium=api&utm_source=127fa7c7&v=8ED24032171FD5CA00D336B38A5FDD5AAB695C2E",
+      "source_ref": "https://www.adzuna.com/land/ad/6000759450?se=3Cmlbx728RGtX7yeciEipw&utm_medium=api&utm_source=127fa7c7&v=8ED24032171FD5CA00D336B38A5FDD5AAB695C2E",
       "attempt": 0,
       "decision": "relevant",
       "has_description": true,
@@ -3105,11 +3123,11 @@
     },
     {
       "id": "6000820508",
-      "source_ref": "https://www.adzuna.com/land/ad/6000820508?se=-Ewzohn28RGj6o5JssM-ew&utm_medium=api&utm_source=127fa7c7&v=6721241054C096C2C6DA340D6C4ECB2B65F16B55",
+      "source_ref": "https://www.adzuna.com/land/ad/6000820508?se=3Cmlbx728RGtX7yeciEipw&utm_medium=api&utm_source=127fa7c7&v=6721241054C096C2C6DA340D6C4ECB2B65F16B55",
       "attempt": 0,
       "decision": "irrelevant",
       "has_description": true,
-      "exclusion_reason": "Technical Program Manager III",
+      "exclusion_reason": null,
       "created_utc": "2026-12-12T02:18:20+00:00",
       "employer": "Google",
       "title": "Technical Program Manager III, Core Services",
@@ -3136,7 +3154,7 @@
       "id": "6000887414",
       "source_ref": "https://www.adzuna.com/details/6000887414?utm_medium=api&utm_source=127fa7c7",
       "attempt": 0,
-      "decision": "unknown",
+      "decision": "relevant",
       "has_description": true,
       "exclusion_reason": null,
       "created_utc": "2026-12-12T02:50:40+00:00",
@@ -3150,12 +3168,12 @@
       "disclosed": false,
       "annual_midpoint": null,
       "conversion": null,
-      "pay_exclusion": null,
+      "pay_exclusion": "predicted",
       "skills": []
     },
     {
       "id": "6000935031",
-      "source_ref": "https://www.adzuna.com/land/ad/6000935031?se=-Ewzohn28RGj6o5JssM-ew&utm_medium=api&utm_source=127fa7c7&v=432A4DE7B4557429B8EC8B24B85150E1E2F8ADB2",
+      "source_ref": "https://www.adzuna.com/land/ad/6000935031?se=3Cmlbx728RGtX7yeciEipw&utm_medium=api&utm_source=127fa7c7&v=432A4DE7B4557429B8EC8B24B85150E1E2F8ADB2",
       "attempt": 0,
       "decision": "relevant",
       "has_description": true,
