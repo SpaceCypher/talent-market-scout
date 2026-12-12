@@ -15,12 +15,16 @@ flowchart TD
     I -->|ambiguous| Q[clarify: interrupt]
     Q -->|Command resume| I
     I -->|unresolved after 2 rounds or cancelled| X[explain_stop]
-    P --> C[choose: model calls search_jobs]
+    P -->|review on| V[approve_plan: interrupt]
+    V -->|approve or edit| C
+    V -->|cancel| E2([END])
+    P -->|review off| C[choose: model calls search_jobs]
     C -->|valid call| F[fetch]
     C -->|nothing left / invalid twice| A[aggregate]
     F --> N[normalize + dedupe]
-    N --> B[analyse in batches of 10]
-    B --> D{decide: enough relevant ads?}
+    N -->|Send per batch of 10| B[analyse x N in parallel]
+    B --> M[merge by ad id]
+    M --> D{decide: enough relevant ads?}
     D -->|next page| F
     D -->|too few, retries left| R[broaden]
     R --> C
@@ -38,7 +42,15 @@ State (`scout/schemas.py::ScoutState`) holds the raw request, the frozen run clo
 
 ## Human in the loop
 
+**Pause 1, clarifying questions.**
 `clarify` calls `interrupt()` with 1–3 questions. The UI shows them and resumes the **same thread** with `Command(resume=answers)`; the in-memory checkpointer (`InMemorySaver`) restores the paused state. Nothing with side effects runs before `interrupt()` because LangGraph re-runs that node from the top on resume. Clear requests skip the pause. Two rounds of vague answers end with a concrete example to retry, and no job search is spent.
+
+**Pause 2, plan review** (on by default in the UI, `--review-plan` in the CLI). `approve_plan` calls `interrupt()` with the proposed titles, place, dates and target before any search. The user can approve, edit the titles (up to 3) and target (10–150), or cancel with zero searches. The decision is recorded in the run notes.
+
+## Parallel analysis and long-term memory
+
+- **`Send` fan-out:** after each page, `dispatch` emits one `Send("analyse", batch)` per 10 new ads, so batches run in parallel (`max_concurrency=4`). A `collect` reducer gathers their outputs, and `merge` joins them by ad id before any statistics. A two-page run went from about 60–140 s to about 35 s.
+- **LangGraph `Store`:** `interpret` reads and writes `("preferences", user_id)`. It remembers the currency a user asked for, and their answer about accepting local currency, across runs. The next request without a currency reuses it and doesn't ask again. The UI keys this by the name in the sidebar; the CLI by `--user`.
 
 ## Setup
 
@@ -54,7 +66,7 @@ streamlit run app.py    # web UI with the clarification pause and downloads
 python cli.py "Data Analyst, Bangalore" --out samples/clear   # same agent from the terminal
 ```
 
-`cli.py` asks clarifying questions on stdin, or takes them up front with `--answer id=text`, and `--out` writes `brief.json`, `brief.md` and `conversation.md`.
+`cli.py` asks clarifying questions on stdin, or takes them up front with `--answer id=text`, and `--out` writes `brief.json`, `brief.md` and `conversation.md`. Add `--review-plan` for the plan pause, answered on stdin or with `--plan "approve" | "cancel" | "edit: Title A; Title B; target=40"`, and `--user NAME` for remembered preferences.
 
 Keys:
 - `GOOGLE_API_KEY`: Google AI Studio API key.
@@ -100,11 +112,11 @@ Open the "Trace a number" panel, or the `evidence` list in `brief.json`. Each ad
 
 ## Known limitations
 
-- Adzuna descriptions are about 500-character snippets, often mostly company boilerplate: in the samples only 23% (Bangalore, 14 of 62) and 16% (Austin, 12 of 77) of relevant ads yielded any concrete skill, so skill findings are Low confidence.
+- Adzuna descriptions are about 500-character snippets, often mostly company boilerplate: in the samples only 27% (Bangalore, 10 of 37) and 18% (Austin, 14 of 78) of relevant ads yielded any concrete skill, so skill findings are Low confidence.
 - Adzuna's keyword search is loose: for "Data Analyst, Bangalore" about 70% of returned ads were other jobs. The model filters them, which is why relevance is judged before the "enough postings?" check.
 - Adzuna salaries are treated as annual in local currency (consistent with every live sample checked). Most US salaries are provider predictions and are excluded; most India ads state no pay, so Indian pay bands are often unavailable.
 - City searches include Adzuna's nearby areas in the same state (e.g. Tarrytown and Bee Cave for Austin); the brief lists them.
-- Live runs vary: the model picks broadening titles and judges relevance, so the same request can return a different sample size on another run (for "Data Analyst, Bangalore" we saw 33 to 69 relevant ads).
+- Live runs vary: the model picks broadening titles and judges relevance, so the same request can return a different sample size on another run (for "Data Analyst, Bangalore" we saw 33 to 69 relevant ads across runs).
 - One role, one place, English only. No geographic widening without the user: thin results suggest a wider search instead.
 - Thresholds are heuristics, not calibrated against hiring outcomes.
-- State lives in memory: restarting the app loses paused runs.
+- State and memory live in memory: restarting the app loses paused runs and remembered preferences (`InMemorySaver`, `InMemoryStore`). A database-backed checkpointer and store are the production swap.
