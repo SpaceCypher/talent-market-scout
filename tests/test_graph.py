@@ -605,3 +605,145 @@ def test_recency_denominator_is_dated_ads():
     out, _ = run(make(FakeModel(clear_intake), FakeClient(rows_per_page=12)), "x")
     rec = [i for i in out["brief"]["insights"] if i["dimension"] == "recency"][0]
     assert rec["denominator_n"] == out["brief"]["metrics"]["demand"]["dated"]
+
+
+# ---------- second pause: plan review ----------
+
+def review_run(reply, client=None):
+    client = client or FakeClient()
+    graph = make(FakeModel(clear_intake, variants=["Data Analytics Specialist"]), client)
+    cfg = {"configurable": {"thread_id": "plan"}}
+    out = graph.invoke(entry_state("Data Analyst, Bangalore", NOW, review_plan=True), cfg)
+    pause = out["__interrupt__"][0].value
+    assert pause["kind"] == "plan" and client.calls == []  # nothing fetched before approval
+    assert pause["plan"]["titles"] == ["Data Analyst", "Data Analytics Specialist"] and pause["plan"]["target"] == 75
+    return graph.invoke(Command(resume=reply), cfg), client, graph, cfg
+
+
+def test_plan_review_approve_continues_on_same_thread():
+    out, client, *_ = review_run({"action": "approve"})
+    assert client.calls and out["brief"]["status"] == "complete"
+    assert any(q["answer"] == "approved" for q in out["brief"]["run_notes"]["questions_and_answers"])
+
+
+def test_plan_review_edit_changes_titles_and_target():
+    out, client, *_ = review_run({"action": "edit", "titles": ["BI Analyst", "BI Analyst", " "], "target": 20})
+    assert {c[0] for c in client.calls} == {"BI Analyst"} and out["target"] == 20
+    assert out["brief"]["run_notes"]["target"] == 20 and "Reached the target of 20" in out["stop_reason"]
+
+
+def test_plan_review_cancel_stops_without_search():
+    out, client, graph, cfg = review_run({"action": "cancel"})
+    assert client.calls == [] and out["status"] == "cancelled" and out.get("brief") is None
+
+
+def test_plan_review_off_by_default_goes_straight_through():
+    out, _ = run(make(FakeModel(clear_intake), FakeClient()), "x")
+    assert "__interrupt__" not in out and out["brief"]
+
+
+# ---------- parallel batches with Send ----------
+
+def test_batches_fan_out_with_send_and_merge_by_id():
+    graph = make(FakeModel(clear_intake), FakeClient(rows_per_page=50))
+    nodes = graph.get_graph().nodes
+    assert "analyse" in nodes and "merge" in nodes
+    seen_batches = []
+    cfg = {"configurable": {"thread_id": "send"}}
+    for chunk in graph.stream(entry_state("x", NOW), cfg, stream_mode="updates"):
+        if "analyse" in chunk:
+            seen_batches.append(len(chunk["analyse"]["batch_out"][0]["results"]))
+    out = graph.get_state(cfg).values
+    assert seen_batches == [10] * 10  # 2 pages x 50 ads -> 10 parallel batches of 10
+    assert out["metrics"]["n"] == 100 and out["batch_out"] == []  # merged, then reset
+
+
+def test_parallel_batches_respect_the_model_call_ceiling():
+    import scout.graph as sg
+    old = sg.MODEL_CALL_CEILING
+    sg.MODEL_CALL_CEILING = 5  # intake + plan + choose = 3 calls, leaving 2 for 5 batches
+    try:
+        out, _ = run(make(FakeModel(clear_intake), FakeClient(rows_per_page=50)), "x")
+    finally:
+        sg.MODEL_CALL_CEILING = old
+    reasons = [r.reason for r in out["results"].values() if r.decision == "unknown"]
+    assert reasons.count("model call budget reached") >= 30 and out["model_calls"] <= 5
+
+
+# ---------- long-term memory with a LangGraph Store ----------
+
+def test_store_remembers_currency_and_answer_across_runs():
+    from langgraph.store.memory import InMemoryStore
+    store = InMemoryStore()
+    asked = {"currency": "USD"}
+    intake = lambda d: intake_for(currency=asked["currency"])(d)
+    client = FakeClient(rows_per_page=12)
+    graph = build_graph(FakeModel(intake), lambda c: make_search_tool(client, c), clock=lambda: NOW, store=store)
+
+    cfg1 = {"configurable": {"thread_id": "r1", "user_id": "csm-1"}}
+    out = graph.invoke(entry_state("Data Analyst, Bangalore, pay in USD", NOW), cfg1)
+    assert out["__interrupt__"][0].value["questions"][0]["id"] == "currency"
+    graph.invoke(Command(resume={"currency": "yes"}), cfg1)
+    assert store.get(("preferences", "csm-1"), "currency").value == {"currency": "USD", "local_ok": {"USD->INR": True}}
+
+    asked["currency"] = None  # run 2: the user does not mention currency at all
+    out2 = graph.invoke(entry_state("Data Analyst, Bangalore", NOW), {"configurable": {"thread_id": "r2", "user_id": "csm-1"}})
+    assert "__interrupt__" not in out2  # remembered preference and answer: no question this time
+    notes = " ".join(out2["notes"])
+    assert "saved currency preference (USD)" in notes and "saved answer" in notes
+    assert out2["brief"]["recommendations"]["salary_band"] is not None
+
+    out3 = graph.invoke(entry_state("Data Analyst, Bangalore", NOW), {"configurable": {"thread_id": "r3", "user_id": "other"}})
+    assert "saved" not in " ".join(out3["notes"])  # memory is per user
+
+
+def test_currency_preference_survives_model_reinterpretation():
+    from langgraph.store.memory import InMemoryStore
+    store = InMemoryStore()
+
+    def drifting(d):  # first pass reads USD; after the user says "yes" the model re-reads the request as INR
+        return intake_for(currency="INR" if d["exchanges"] else "USD")(d)
+
+    graph = build_graph(FakeModel(drifting), lambda c: make_search_tool(FakeClient(rows_per_page=12), c),
+                        clock=lambda: NOW, store=store)
+    cfg = {"configurable": {"thread_id": "d", "user_id": "u"}}
+    graph.invoke(entry_state("Data Analyst, Bangalore, pay in USD", NOW), cfg)
+    out = graph.invoke(Command(resume={"currency": "yes"}), cfg)
+    assert store.get(("preferences", "u"), "currency").value == {"currency": "USD", "local_ok": {"USD->INR": True}}
+    assert out["brief"]["recommendations"]["salary_band"] is not None
+
+
+
+def test_user_ids_with_dots_work_and_blank_answers_are_not_remembered():
+    from langgraph.store.memory import InMemoryStore
+    from scout.graph import user_key
+    store = InMemoryStore()
+    graph = build_graph(FakeModel(intake_for(currency="USD")), lambda c: make_search_tool(FakeClient(rows_per_page=12), c),
+                        clock=lambda: NOW, store=store)
+    cfg = {"configurable": {"thread_id": "dot", "user_id": "A.B"}}
+    graph.invoke(entry_state("x", NOW), cfg)
+    out = graph.invoke(Command(resume={"currency": ""}), cfg)
+    assert out["brief"]["recommendations"]["salary_band"] is None  # unclear answer -> pay suppressed this run
+    saved = store.get(("preferences", user_key("A.B")), "currency").value
+    assert saved == {"currency": "USD"}  # ...but the blank answer is not stored as a permanent "no"
+
+
+def test_answer_is_not_reused_for_a_different_currency_pair():
+    from langgraph.store.memory import InMemoryStore
+    store = InMemoryStore()
+
+    def switching(d):  # first reads USD for India; after the answer the model re-reads it as a US request in EUR
+        if not d["exchanges"]:
+            return intake_for(currency="USD")(d)
+        return IntakeDecision(status="clear", questions=[], assumptions=[], request=HiringRequest(
+            role="Data Analyst", country="us", location="Austin", scope="city", seniority=None, work_mode=None,
+            currency="EUR"))
+
+    graph = build_graph(FakeModel(switching), lambda c: make_search_tool(
+        FakeClient(rows_per_page=12, place=("US", "Texas", "Austin")), c), clock=lambda: NOW, store=store)
+    cfg = {"configurable": {"thread_id": "pair", "user_id": "u"}}
+    graph.invoke(entry_state("x", NOW), cfg)
+    out = graph.invoke(Command(resume={"currency": "yes"}), cfg)
+    assert out["__interrupt__"][0].value["questions"][0]["text"].count("USD OK")  # asked again about EUR->USD
+    saved = store.get(("preferences", "u"), "currency").value
+    assert "EUR->USD" not in saved.get("local_ok", {})  # the INR answer was never applied to EUR->USD
