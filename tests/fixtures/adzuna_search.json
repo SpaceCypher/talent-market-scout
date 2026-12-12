@@ -1,0 +1,26 @@
+{
+  "count": 12,
+  "results": [
+    {
+      "id": 101,
+      "redirect_url": "https://jobs.example/101?src=search",
+      "title": "<b>Data</b>   Analyst",
+      "company": {"display_name": "<i>Oak &amp; Elm</i>"},
+      "location": {"display_name": "Austin, TX", "area": ["US", "Texas", "Austin"]},
+      "created": "2026-06-01T10:30:00-05:00",
+      "description": "<p>Build &amp; maintain</p>  reports.",
+      "salary_min": 60000,
+      "salary_max": "85000",
+      "salary_is_predicted": "1",
+      "contract_time": "full_time"
+    },
+    {
+      "id": "102",
+      "redirect_url": "https://jobs.example/102",
+      "title": "Senior Data Analyst",
+      "salary_min": 0,
+      "salary_max": -1,
+      "salary_is_predicted": "0"
+    }
+  ]
+}
